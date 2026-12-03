@@ -6,8 +6,7 @@
 #
 # Licensed under the MIT License
 
-from __future__ import annotations
+from importlib.metadata import version
 
-from ._package_version import __version__, version_info
-
-__all__ = ["__version__", "version_info"]
+__version__ = version("mqt-problemsolver")
+__all__ = ["__version__"]
