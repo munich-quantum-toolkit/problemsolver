@@ -5,8 +5,3 @@
 # SPDX-License-Identifier: MIT
 #
 # Licensed under the MIT License
-
-from importlib.metadata import version
-
-__version__ = version("mqt-problemsolver")
-__all__ = ["__version__"]
