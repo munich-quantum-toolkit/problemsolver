@@ -71,7 +71,7 @@ python -m pip install mqt.problemsolver
 Verify the installation:
 
 ```console
-python -c "import mqt.problemsolver; print(mqt.problemsolver.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.problemsolver'))"
 ```
 
 This prints the installed package version.
