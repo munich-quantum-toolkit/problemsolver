@@ -95,7 +95,14 @@ def _find_optimized_budgets(
         - List of optimal logical, T-state, and rotation budgets found.
         - The best metric found (runtime * physical qubits).
         - The default metric (runtime * physical qubits with default partition).
+
+    Raises:
+        ValueError: If ``num_iterations`` is less than 1.
     """
+    if num_iterations < 1:
+        msg = "num_iterations must be at least 1."
+        raise ValueError(msg)
+
     default_parameters = EstimatorParams()
     default_parameters.error_budget = total_budget
 
