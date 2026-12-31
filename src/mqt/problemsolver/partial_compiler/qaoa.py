@@ -188,8 +188,8 @@ class QAOA:
         """Updates the parameterized QAOA-style circuit `qc` with actual Ising coefficients.
 
         This function assigns values to the circuit parameters based on the Ising model
-        derived from the QUBO matrix. Parameters are named "qubit_<i>" for single-qubit
-        Z-rotations and "a_<i>_<j>" (or just "a_...") for ZZ-interaction gates.
+        derived from the QUBO matrix. Single-qubit Z-rotations use "qubit_<i>_rep_<k>"
+        for qubit i in layer k. ZZ-interaction gates use "a_<i>_<j>" or "a_...".
 
         Args:
             qc: QuantumCircuit object representing the parameterized QAOA circuit.
@@ -213,7 +213,7 @@ class QAOA:
 
             if name.startswith("qubit_"):
                 # single-qubit Z-term
-                idx = int(name.split("_", 1)[1])
+                idx = int(name.split("_", 2)[1])
                 qc.assign_parameters({param: 2 * h[idx] * param}, inplace=True)
 
             elif name.startswith("a_"):
