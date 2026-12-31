@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pytest
 from qiskit import QuantumCircuit
+from qiskit.circuit import Parameter
 
 from mqt.problemsolver.partial_compiler.qaoa import QAOA
 
@@ -63,3 +64,14 @@ def test_qaoa_init_satellite() -> None:
 def test_create_model_from_pair_list() -> None:
     s = QAOA(num_qubits=2, repetitions=1, sample_probability=1.0, satellite_use_case=True)
     assert s.create_model_from_pair_list() is not None
+
+
+@pytest.mark.parametrize(("name", "factor"), [("qubit_0_rep_1", -4.0), ("qubit_1_rep_0", -9.0)])
+def test_apply_factors_uses_qubit_index(name: str, factor: float) -> None:
+    # In the path 0-1-2, qubit 1 has two conflicts and qubit 0 has one, so their fields differ.
+    q = QAOA(num_qubits=3, sample_probability=1.0, considered_following_qubits=1, satellite_use_case=True)
+    param = Parameter(name)
+    qc = QuantumCircuit(1)
+    qc.rz(param, 0)
+    bound = q.apply_factors_to_qc(qc).assign_parameters({param: 1.0})
+    assert bound.data[0].operation.params[0] == pytest.approx(factor)
